@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f7f2">
-  <title>Omkar Thombare — AI and Data Engineer</title>
-  <meta name="description" content="Omkar Thombare’s engineering portfolio. Explore cloud and data engineering, AI assistants, and full-stack development.">
-  <meta property="og:title" content="Omkar Thombare — AI and Data Engineer">
+  <title>Omkar Thombare — Data Analyst</title>
+  <meta name="description" content="Explore Omkar Thombare’s data analysis projects, daily ETL pipeline and SQL work at Sutradhar Project Consultancy in Pune.">
+  <meta property="og:title" content="Omkar Thombare — Data Analyst">
   <meta property="og:description" content="Selected projects, experience, and the tools behind my work.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23232321'/%3E%3Ctext x='6' y='43' font-family='Arial' font-weight='bold' font-size='34' fill='white'%3EOT%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="assets/css/style.css?v=color-portrait">
+  <link rel="stylesheet" href="assets/css/style.css?v=analytics">
   <script defer src="assets/js/main.js"></script>
 </head>
 <body>
@@ -32,9 +32,9 @@
     <div class="intro">
       <p class="availability"><i></i> Available for opportunities</p>
       <h1 id="name">Omkar<br>Thombare<span>.</span></h1>
-      <h2>AI and Data Engineer</h2>
-      <p class="summary">I build data pipelines and AI tools that help people make sense of complex documents.</p>
-      <div class="actions"><a class="button" href="#projects">Explore my work</a><a class="text-link" href="OmkarThombareCV.pdf" download="Omkar-Thombare-CV.pdf">Download résumé</a></div>
+      <h2>Data Analyst</h2>
+      <p class="summary">I use SQL and Python to clean data, investigate inconsistencies and build pipelines people can query.</p>
+      <div class="actions"><a class="button" href="#projects">Explore my work</a><a class="text-link" href="Omkar_Thombare_Resume_DataAnalyst.pdf" download="Omkar_Thombare_Resume_DataAnalyst.pdf">Download résumé</a></div>
     </div>
     <figure class="portrait">
       <div class="print">
@@ -57,19 +57,10 @@
   <section class="chapter" id="projects">
     <div class="section-top"><h2>Selected work<span>.</span></h2>
     </div>
-    <article class="featured-project">
-        <a class="project-art legal" aria-label="View Legal AI Assistant source on GitHub" href="https://github.com/OmkarThombare7/Legal_Doc_Summarizer_Using_LLM" target="_blank" rel="noopener">
-          <div class="document" aria-hidden="true"><div class="doc-label">Legal AI Assistant</div><strong>Document<br>summary</strong><div class="lines"><i></i><i></i><i></i></div></div>
-        </a>
-        <div class="project-copy"><div class="meta">Document intelligence / NLP</div><h3>Legal AI Assistant</h3>
-        <p>A Streamlit app that turns long judgments, contracts and constitutional articles into concise summaries. I fine-tuned language models on legal texts, including the Indian Constitution, to capture domain-specific terms and clauses.</p>
-        <p class="stack">Python · Streamlit · Groq API · pdfplumber · pytesseract</p>
-        <a class="text-link" href="https://github.com/OmkarThombare7/Legal_Doc_Summarizer_Using_LLM" target="_blank" rel="noopener">View Legal AI source</a>
-        </div>
-    </article>
     <article class="featured-project" id="used-cars-pipeline">
       <div class="project-art pipeline-art" aria-hidden="true">
-        <div><strong>10,000+</strong><span>used car records</span></div>
+        <div class="pipeline-metric"><strong>10,000+</strong><span>used car records</span></div>
+        <div class="pipeline-steps"><span>PySpark</span><i>→</i><span>Parquet</span><i>→</i><span>Hive</span></div>
       </div>
       <div class="project-copy">
         <div class="meta">Data engineering / ETL</div>
@@ -78,17 +69,47 @@
         <p class="stack">PySpark · Apache Airflow · Hive · Parquet</p>
       </div>
     </article>
+    <article class="featured-project">
+        <a class="project-art legal" aria-label="View Legal AI Assistant source on GitHub" href="https://github.com/OmkarThombare7/Legal_Doc_Summarizer_Using_LLM" target="_blank" rel="noopener">
+          <div class="document" aria-hidden="true"><div class="doc-label">Legal AI Assistant</div><strong>Document<br>summary</strong><div class="lines"><i></i><i></i><i></i></div></div>
+        </a>
+        <div class="project-copy"><div class="meta">Document intelligence / NLP</div><h3>Legal AI Assistant</h3>
+        <p>Upload a PDF, Word document or text file to get a summary and ask questions about the text. I used OCR to read scanned pages and Groq-hosted LLaMA models to answer questions in Streamlit.</p>
+        <p class="stack">Python · Streamlit · Groq API · pdfplumber · pytesseract</p>
+        <a class="text-link" href="https://github.com/OmkarThombare7/Legal_Doc_Summarizer_Using_LLM" target="_blank" rel="noopener">View Legal AI source</a>
+        </div>
+    </article>
   </section>
 
-  <section id="about" class="chapter split"><h2>About me<span>.</span></h2><div class="bio"><p>I’m a computer engineering graduate based in Pune. During my internship at Mascot Technologies, I worked on both sides of a web application, from responsive interfaces to the APIs behind them.</p><p>Studying big data analytics at CDAC brought me closer to the part I enjoy most: turning raw data into something people can use. Away from the keyboard, I play football and travel.</p></div></section>
-  <section id="skills" class="chapter split"><h2>Toolkit<span>.</span></h2><dl class="rows"><div><dt>Cloud platforms</dt><dd>AWS EC2, S3, Lambda, RDS, VPC</dd></div>
-<div><dt>Data engineering</dt><dd>Apache Spark, PySpark, Airflow, ETL pipelines</dd></div>
-<div><dt>Programming</dt><dd>Python, MySQL, JavaScript, React, Flask</dd></div>
-<div><dt>AI & language models</dt><dd>Groq API, LLaMA, Claude, prompt engineering</dd></div>
-<div><dt>Development tools</dt><dd>Git, GitHub, CI/CD, Node.js, REST APIs</dd></div>
-<div><dt>Visualization</dt><dd>Tableau, Excel, Streamlit, data analysis</dd></div></dl></section>
-  <section id="experience" class="chapter split"><h2>Experience<span>.</span></h2><div><p class="meta">Jan – Jun 2024 · Kolhapur</p><h3>Web Developer Intern</h3><p class="company">Mascot Technologies</p><p>I translated design mockups into responsive React interfaces, integrated REST APIs with Node.js, and improved load times on client-facing sites.</p></div></section>
-  <section id="education" class="chapter split"><h2>Education<span>.</span></h2><div class="education"><div><span class="meta">Feb – Aug 2025</span><h3>PG Diploma in Big Data Analytics</h3><p>CDAC, Pune</p></div>
+  <section id="about" class="chapter split">
+    <h2>About me<span>.</span></h2>
+    <div class="bio">
+      <p>I’m a computer engineering graduate in Pune with a postgraduate diploma in Big Data Analytics from CDAC.</p>
+      <p>At Sutradhar, I follow data through the web applications I help build. When a value looks wrong on screen, I trace it back through the application and its SQL queries. Outside work, I enjoy football, travel and gaming.</p>
+    </div>
+  </section>
+  <section id="skills" class="chapter split">
+    <h2>Toolkit<span>.</span></h2>
+    <dl class="rows">
+      <div><dt>Analytics &amp; visualization</dt><dd>Data analysis, data quality checks, Tableau, Excel</dd></div>
+      <div><dt>Programming</dt><dd>Python, Pandas, NumPy, Streamlit</dd></div>
+      <div><dt>Databases</dt><dd>SQL, MySQL, ETL workflows</dd></div>
+      <div><dt>Big data</dt><dd>PySpark, Airflow, Hive, Parquet</dd></div>
+      <div><dt>Cloud &amp; OS</dt><dd>AWS (EC2, S3, Lambda, RDS, VPC), Linux</dd></div>
+      <div><dt>Development tools</dt><dd>Git, GitHub, Claude, Antigravity</dd></div>
+    </dl>
+  </section>
+  <section id="experience" class="chapter split">
+    <h2>Experience<span>.</span></h2>
+    <div>
+      <p class="meta">July 2026 – Present · Pune</p>
+      <h3>Sutradhar Project Consultancy Pvt Ltd</h3>
+      <p class="company">Intern</p>
+      <p>I build frontend and backend features for the Housing Society Management System and PMSuite. I write SQL against a 38-table schema and check that data stays consistent across modules.</p>
+      <p>I trace bugs to their source and verify fixes with teammates. We use Git and GitHub to coordinate changes.</p>
+    </div>
+  </section>
+  <section id="education" class="chapter split"><h2>Education<span>.</span></h2><div class="education"><div><span class="meta">Feb – Aug 2025</span><h3>PG Diploma in Big Data Analytics</h3><p>CDAC, Pune · 65.31%</p></div>
 <div><span class="meta">2020 – 2024</span><h3>B.E. in Computer Engineering</h3><p>Rajarambapu Institute of Technology, Sangli · CGPA 8.12/10</p></div>
 <div><span class="meta">2020</span><h3>Higher Secondary Certificate</h3><p>Sanjay Ghodawat Junior College, Atigre · 77.85%</p></div>
 <div><span class="meta">2018</span><h3>CBSE Secondary School Certificate</h3><p>Sanjay Ghodawat International School, Atigre · 86.6%</p></div></div></section>
