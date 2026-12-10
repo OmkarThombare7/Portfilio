@@ -47,9 +47,11 @@ h1 { font-size: clamp(4.5rem,7.55vw,7.5rem); line-height: .93; letter-spacing: -
 .hero h2 { font-size: clamp(1.35rem,2.15vw,1.9rem); margin: 1.4rem 0 .5rem; font-weight: 550; letter-spacing: -.04em; }
 .summary, .chapter p { color: var(--dim); }
 .summary { max-width: 42ch; font-size: 1.08rem; }
-.actions { gap: 1.6rem; flex-wrap: wrap; margin-top: 1.7rem; }
+.actions { gap: .75rem; flex-wrap: wrap; margin-top: 1.7rem; }
 .button { display: inline-block; border-radius: 6px; padding: .78rem 1.25rem; background: var(--ink); color: var(--paper); font-weight: 600; }
 .button:hover { background: var(--accent); }
+.button-secondary { color: var(--ink); background: transparent; box-shadow: inset 0 0 0 1px var(--dim); }
+.button-secondary:is(:hover, :focus-visible) { color: var(--accent); background: var(--wash); box-shadow: inset 0 0 0 1px currentColor; }
 .text-link, .social a { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: var(--line); }
 .text-link { font-weight: 600; }
 .text-link:hover, .social a:hover { text-decoration-color: var(--accent); }
@@ -127,7 +129,7 @@ footer { justify-content: space-between; border-top: 1px solid var(--line); padd
   .wrap { width: 89%; }
   .location, .photo-caption { font-size: .78rem; }
   .form-row,.rows > div { grid-template-columns: 1fr; gap: .2rem; }
-  .actions { gap: 1rem; }
+  .actions { display: grid; grid-template-columns: 1fr; text-align: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
