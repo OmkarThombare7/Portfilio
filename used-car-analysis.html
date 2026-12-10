@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Used Porsche asking prices by age — Omkar Thombare</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    try { theme = localStorage.getItem('theme') || theme; } catch { /* Use system colors. */ }
+    document.documentElement.dataset.theme = theme;
+  </script>
+</head>
+<body>
+  <main class="wrap analysis">
+    <a class="text-link" href="index.html#used-cars-pipeline">← Back to portfolio</a>
+    <p class="meta">Companion analysis · Public dataset</p>
+    <h1>How did asking prices vary with car age?</h1>
+    <p>This example uses a separate sample of 30 used Porsches advertised on AutoTrader in February 2007. The median asking price was $57,400 for cars under five years old and $22,900 for cars aged 15 or older.</p>
+    <figure class="price-chart">
+      <figcaption>Median asking price by vehicle age <small>US dollars · listings per group</small></figcaption>
+      <table>
+        <thead><tr><th scope="col">Age</th><th scope="col">Median price</th><th scope="col">Listings</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0–4 years</th><td><span>$57,400</span><i style="--bar:95.667%"></i></td><td>18</td></tr>
+          <tr><th scope="row">5–9 years</th><td><span>$36,900</span><i style="--bar:61.5%"></i></td><td>5</td></tr>
+          <tr><th scope="row">10–14 years</th><td><span>$53,300</span><i style="--bar:88.833%"></i></td><td>4</td></tr>
+          <tr><th scope="row">15+ years</th><td><span>$22,900</span><i style="--bar:38.167%"></i></td><td>3</td></tr>
+        </tbody>
+      </table>
+    </figure>
+    <h2>What the middle groups tell us</h2>
+    <p>The four cars aged 10–14 had a higher median asking price than the five aged 5–9. With so few listings in each group, model mix or mileage could influence the comparison. These listings alone can’t tell us how much an individual Porsche lost in value.</p>
+    <h2>Method and data</h2>
+    <p>I grouped all 30 listings by age in years, converted the source prices from thousands of US dollars to dollars, and took the median within each group. The prices reflect what sellers asked in 2007.</p>
+    <div class="actions"><a class="text-link" href="https://vincentarelbundock.github.io/Rdatasets/doc/Stat2Data/PorschePrice.html">Dataset notes</a><a class="text-link" href="https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/master/csv/Stat2Data/PorschePrice.csv">View the 30 listings (CSV)</a></div>
+  </main>
+</body>
+</html>

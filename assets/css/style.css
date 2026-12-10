@@ -198,3 +198,22 @@ footer { justify-content: space-between; border-top: 1px solid var(--line); padd
 
 .pipeline-metric strong { display: block; font-size: clamp(2.75rem, 6vw, 5rem); line-height: 1.1; letter-spacing: -.06em; }
 .pipeline-metric span { font-family: var(--mono); }
+
+.project-example { margin: 1rem 0; padding: .65rem 0; border-block: 1px solid var(--line); }
+.project-example summary { cursor: pointer; font-weight: 600; }
+.project-example summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.project-example p { margin: .75rem 0; }
+.analysis { max-width: 46rem; padding-block: clamp(2rem, 6vw, 5rem); }
+.analysis > .meta { margin: 3rem 0 .75rem; }
+.analysis h1 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); line-height: 1.04; letter-spacing: -.05em; }
+.analysis h2 { font-size: 1.35rem; margin: 2rem 0 .5rem; }
+.analysis h1 + p { margin-top: 1.25rem; }
+.price-chart { margin: 2rem 0; padding: clamp(1rem, 3vw, 2rem); background: var(--wash); border-radius: 8px; }
+.price-chart figcaption { display: block; margin: 0 0 1rem; font-weight: 600; }
+.price-chart small { display: block; font-weight: 400; color: var(--dim); }
+.price-chart table { width: 100%; border-collapse: collapse; text-align: left; font-variant-numeric: tabular-nums; }
+.price-chart thead th { font: .78rem var(--mono); color: var(--dim); }
+.price-chart td, .price-chart th { padding: .65rem .4rem; border-bottom: 1px solid var(--line); }
+.price-chart td:nth-child(2) { width: 52%; }
+.price-chart tr > :last-child { text-align: right; }
+.price-chart td i { display: block; width: var(--bar); height: .38rem; margin-top: .35rem; background: var(--accent); border-radius: 2px; }
