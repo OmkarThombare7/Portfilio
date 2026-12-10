@@ -42,24 +42,65 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(max-width: 720px)').addEventListener('change', () => setMenu(false));
 
-const photoButtons = document.querySelectorAll('[data-photo]');
-const portrait = document.querySelector('#portrait-image');
-let photoRequest = 0;
-photoButtons.forEach(button => {
-  button.addEventListener('click', async () => {
-    const request = ++photoRequest;
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    const next = new Image();
-    next.src = 'assets/images/' + button.dataset.photo + '.jpg';
-    try { await next.decode(); } catch { return; }
-    if (request !== photoRequest) return;
-    portrait.src = next.src;
-    portrait.alt = button.dataset.alt;
-    portrait.classList.add('changed');
-    photoButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  });
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const strip = document.querySelector('.photo-strip');
+const photos = Array.from(strip.children);
+const nextPhoto = document.querySelector('.next-photo');
+const photoCaption = document.querySelector('.photo-caption');
+let sliding = false;
+nextPhoto.hidden = false;
+nextPhoto.addEventListener('click', async () => {
+  if (sliding) return;
+  sliding = true;
+  const current = strip.firstElementChild;
+  const next = current.nextElementSibling;
+  try {
+    await next.decode();
+    if (!reducedMotion.matches && strip.animate) {
+      const slide = strip.animate([
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-100%)' }
+      ], { duration: 420, easing: 'cubic-bezier(.2,.75,.25,1)' });
+      await slide.finished;
+    }
+    strip.append(current);
+    current.setAttribute('aria-hidden', 'true');
+    next.removeAttribute('aria-hidden');
+    photoCaption.textContent = next.dataset.title + ' · ' + (photos.indexOf(next) + 1) + ' / ' + photos.length;
+    nextPhoto.setAttribute('aria-label', 'Next photo, ' + next.nextElementSibling.dataset.title);
+  } catch {
+    photoCaption.textContent = 'Could not load the next photo. Tap to retry.';
+  } finally {
+    sliding = false;
+  }
 });
-portrait.addEventListener('animationend', () => portrait.classList.remove('changed'));
+
+const pipeline = document.querySelector('.pipeline-art');
+const replay = pipeline.querySelector('.pipeline-replay');
+const stages = pipeline.querySelectorAll('li');
+
+if ('animate' in Element.prototype) {
+  let sequence = [];
+  function playPipeline() {
+    sequence.forEach(animation => animation.cancel());
+    if (reducedMotion.matches) return;
+    sequence = Array.from(stages, (stage, index) => stage.animate([
+      { opacity: .45, transform: 'translateY(5px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 550, delay: index * 450, easing: 'ease-out', fill: 'backwards' }));
+  }
+  replay.hidden = false;
+  replay.addEventListener('click', playPipeline);
+  reducedMotion.addEventListener('change', () => sequence.forEach(animation => animation.cancel()));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      playPipeline();
+      observer.disconnect();
+    }, { threshold: .65 });
+    observer.observe(pipeline);
+  }
+}
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const observer = new IntersectionObserver(entries => {
